@@ -1,11 +1,11 @@
 {
   "program": "SIG-E-SHADOW-LANE1-OVERLAP-PREFLIGHT1",
-  "created_utc": "2026-12-24T07:48:55Z",
+  "created_utc": "2026-12-24T15:09:18Z",
   "preflight_status": "OK_PREFLIGHT_READY",
   "lane_id": "SIGE_SD1_USDJPY_LONDON_LONG_H1_M15",
   "display_name": "USDJPY London Long H1+M15",
   "state_file": "state/sig_e_shadow_detector_observation/usdjpy_london_long_obsledger_v1.json",
-  "source_refresh_record_count": 11429,
+  "source_refresh_record_count": 11430,
   "portfolio_status": "NO_ACTIVE_SHADOW_MATCH",
   "coverage_status": "OK_COVERAGE_MONITOR_READY",
   "method": {
@@ -24,20 +24,18 @@
     "last_24h": {
       "record_count": 5,
       "status_counts": {
-        "SETUP_NOT_FORMED": 1,
-        "SESSION_NOT_MATCHED": 4
+        "SESSION_NOT_MATCHED": 5
       },
       "session_counts": {
-        "LONDON": 1,
-        "LONDON_NY_OVERLAP": 1,
+        "LONDON_NY_OVERLAP": 2,
         "NEW_YORK": 1,
         "ASIA": 2
       },
-      "overlap_session_reject_count": 1,
-      "overlap_session_reject_rate_pct": 20.0,
+      "overlap_session_reject_count": 2,
+      "overlap_session_reject_rate_pct": 40.0,
       "overlap_rejects_regime_preflight_pass_count": 1,
-      "overlap_rejects_regime_preflight_fail_count": 0,
-      "overlap_rejects_regime_preflight_pass_rate_pct": 100.0,
+      "overlap_rejects_regime_preflight_fail_count": 1,
+      "overlap_rejects_regime_preflight_pass_rate_pct": 50.0,
       "verdict": "WAIT_MORE_OVERLAP_OBSERVATIONS",
       "interpretation": "Too few overlap session rejects to justify an overlap variant decision.",
       "latest_overlap_preflight_pass_records": [
@@ -60,28 +58,46 @@
           "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
         }
       ],
-      "latest_overlap_preflight_fail_records": []
+      "latest_overlap_preflight_fail_records": [
+        {
+          "created_utc": "2026-12-24T15:09:12Z",
+          "detector_created_utc": "2026-12-24T15:09:12Z",
+          "session_bucket": "LONDON_NY_OVERLAP",
+          "detector_status": "SESSION_NOT_MATCHED",
+          "status_reason": "session_not_london",
+          "preflight_regime_pass_if_overlap_allowed": false,
+          "regime_snapshot": {
+            "d1_trend_state": "NEUTRAL",
+            "h4_trend_state": "UP",
+            "htf_alignment": "H4_H1_CONFLICT",
+            "volatility_state_or_d1_vol_bucket": "LOW",
+            "alignment_ok": false,
+            "vol_known": true,
+            "vol_ok": true
+          },
+          "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
+        }
+      ]
     },
     "last_7d": {
       "record_count": 22,
       "status_counts": {
-        "H1_TRIGGER_NOT_CONFIRMED": 1,
-        "SESSION_NOT_MATCHED": 17,
+        "SESSION_NOT_MATCHED": 18,
         "REGIME_NOT_MATCHED": 2,
         "SETUP_NOT_FORMED": 2
       },
       "session_counts": {
-        "LONDON": 5,
-        "LONDON_NY_OVERLAP": 3,
+        "LONDON_NY_OVERLAP": 4,
         "NEW_YORK": 6,
         "ROLLOVER_THIN": 1,
-        "ASIA": 7
+        "ASIA": 7,
+        "LONDON": 4
       },
-      "overlap_session_reject_count": 3,
-      "overlap_session_reject_rate_pct": 13.64,
+      "overlap_session_reject_count": 4,
+      "overlap_session_reject_rate_pct": 18.18,
       "overlap_rejects_regime_preflight_pass_count": 3,
-      "overlap_rejects_regime_preflight_fail_count": 0,
-      "overlap_rejects_regime_preflight_pass_rate_pct": 100.0,
+      "overlap_rejects_regime_preflight_fail_count": 1,
+      "overlap_rejects_regime_preflight_pass_rate_pct": 75.0,
       "verdict": "WAIT_MORE_OVERLAP_OBSERVATIONS",
       "interpretation": "Too few overlap session rejects to justify an overlap variant decision.",
       "latest_overlap_preflight_pass_records": [
@@ -140,32 +156,51 @@
           "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
         }
       ],
-      "latest_overlap_preflight_fail_records": []
+      "latest_overlap_preflight_fail_records": [
+        {
+          "created_utc": "2026-12-24T15:09:12Z",
+          "detector_created_utc": "2026-12-24T15:09:12Z",
+          "session_bucket": "LONDON_NY_OVERLAP",
+          "detector_status": "SESSION_NOT_MATCHED",
+          "status_reason": "session_not_london",
+          "preflight_regime_pass_if_overlap_allowed": false,
+          "regime_snapshot": {
+            "d1_trend_state": "NEUTRAL",
+            "h4_trend_state": "UP",
+            "htf_alignment": "H4_H1_CONFLICT",
+            "volatility_state_or_d1_vol_bucket": "LOW",
+            "alignment_ok": false,
+            "vol_known": true,
+            "vol_ok": true
+          },
+          "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
+        }
+      ]
     },
     "all_time": {
-      "record_count": 11429,
+      "record_count": 11430,
       "status_counts": {
         "REGIME_NOT_MATCHED": 856,
         "INPUT_INSUFFICIENT": 4,
         "LIVE_OHLC_SOURCE_MISSING": 4,
         "SETUP_NOT_FORMED": 1298,
-        "SESSION_NOT_MATCHED": 9091,
+        "SESSION_NOT_MATCHED": 9092,
         "H1_TRIGGER_WAIT": 43,
         "H1_TRIGGER_NOT_CONFIRMED": 54,
         "SHADOW_MATCH_CONFIRMED": 79
       },
       "session_counts": {
         "LONDON": 2338,
-        "LONDON_NY_OVERLAP": 1898,
+        "LONDON_NY_OVERLAP": 1899,
         "NEW_YORK": 2449,
         "ROLLOVER_THIN": 1505,
         "ASIA": 3239
       },
-      "overlap_session_reject_count": 1898,
+      "overlap_session_reject_count": 1899,
       "overlap_session_reject_rate_pct": 16.61,
       "overlap_rejects_regime_preflight_pass_count": 1146,
-      "overlap_rejects_regime_preflight_fail_count": 752,
-      "overlap_rejects_regime_preflight_pass_rate_pct": 60.38,
+      "overlap_rejects_regime_preflight_fail_count": 753,
+      "overlap_rejects_regime_preflight_pass_rate_pct": 60.35,
       "verdict": "OVERLAP_VARIANT_PREFLIGHT_POSITIVE",
       "interpretation": "Many rejected overlap records appear regime-eligible under Lane1-style long conditions. A separate Lane1B overlap shadow variant is worth a controlled patch.",
       "latest_overlap_preflight_pass_records": [
@@ -352,24 +387,6 @@
       ],
       "latest_overlap_preflight_fail_records": [
         {
-          "created_utc": "2026-10-22T15:32:29Z",
-          "detector_created_utc": "2026-10-22T15:32:29Z",
-          "session_bucket": "LONDON_NY_OVERLAP",
-          "detector_status": "SESSION_NOT_MATCHED",
-          "status_reason": "session_not_london",
-          "preflight_regime_pass_if_overlap_allowed": false,
-          "regime_snapshot": {
-            "d1_trend_state": "NEUTRAL",
-            "h4_trend_state": "UP",
-            "htf_alignment": "H4_H1_CONFLICT",
-            "volatility_state_or_d1_vol_bucket": "LOW",
-            "alignment_ok": false,
-            "vol_known": true,
-            "vol_ok": true
-          },
-          "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
-        },
-        {
           "created_utc": "2026-10-26T16:51:12Z",
           "detector_created_utc": "2026-10-26T16:51:12Z",
           "session_bucket": "LONDON_NY_OVERLAP",
@@ -516,6 +533,24 @@
         {
           "created_utc": "2026-12-16T15:54:17Z",
           "detector_created_utc": "2026-12-16T15:54:17Z",
+          "session_bucket": "LONDON_NY_OVERLAP",
+          "detector_status": "SESSION_NOT_MATCHED",
+          "status_reason": "session_not_london",
+          "preflight_regime_pass_if_overlap_allowed": false,
+          "regime_snapshot": {
+            "d1_trend_state": "NEUTRAL",
+            "h4_trend_state": "UP",
+            "htf_alignment": "H4_H1_CONFLICT",
+            "volatility_state_or_d1_vol_bucket": "LOW",
+            "alignment_ok": false,
+            "vol_known": true,
+            "vol_ok": true
+          },
+          "important_caveat": "This is a session/regime what-if only. It does not evaluate setup, H1 trigger, M15 confirm, or shadow outcome."
+        },
+        {
+          "created_utc": "2026-12-24T15:09:12Z",
+          "detector_created_utc": "2026-12-24T15:09:12Z",
           "session_bucket": "LONDON_NY_OVERLAP",
           "detector_status": "SESSION_NOT_MATCHED",
           "status_reason": "session_not_london",
